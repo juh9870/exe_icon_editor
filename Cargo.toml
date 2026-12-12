@@ -11,7 +11,6 @@ editpe = { version = "0.2.4", features = ["images"] }
 fastrand = "2.5.0"
 fs-err = "3.3.2"
 image = { version = "*", features = ["png"], default-features = false }
-lies = "0.0.3"
 rootcause = "0.13.0"
 
 [profile.release]

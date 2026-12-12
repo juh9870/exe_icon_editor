@@ -39,7 +39,7 @@ struct Args {
 fn main() -> ExitCode {
     for arg in env::args_os() {
         if arg == "--licenses" {
-            println!("{}", lies::licenses_text!());
+            println!("{}", include_str!("../licenses.txt"));
             return ExitCode::FAILURE
         }
     }
