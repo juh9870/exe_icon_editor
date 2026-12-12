@@ -5,7 +5,7 @@ use rootcause::option_ext::OptionExt;
 use rootcause::prelude::ResultExt;
 use std::path::PathBuf;
 use std::process::ExitCode;
-use std::{fs, iter, path};
+use std::{env, fs, iter, path};
 
 /// Attaches an icon to a windows executable
 #[derive(Parser, Debug)]
@@ -30,9 +30,19 @@ struct Args {
     /// interrupted or encounter any error during writing
     #[arg(long)]
     no_tempfile: bool,
+
+    /// Prints license info and terminates with exit code 1
+    #[arg(long)]
+    licenses: bool
 }
 
 fn main() -> ExitCode {
+    for arg in env::args_os() {
+        if arg == "--licenses" {
+            println!("{}", lies::licenses_text!());
+            return ExitCode::FAILURE
+        }
+    }
     if let Err(err) = process() {
         eprint!("{err}");
         ExitCode::FAILURE

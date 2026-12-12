@@ -31,6 +31,7 @@
               openssl
               pkg-config
               cargo-dist
+              cargo-about
               (rust-bin.stable."1.100.1".default.override {
                 extensions = [ "rust-src" ];
                 targets = [ "x86_64-unknown-linux-gnu" "x86_64-unknown-linux-musl" ];
