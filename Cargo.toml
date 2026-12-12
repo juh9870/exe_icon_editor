@@ -1,0 +1,33 @@
+[package]
+name = "exe_icon_editor"
+version = "1.0.0"
+edition = "2024"
+repository = "https://github.com/juh9870/exe_icon_editor"
+
+[dependencies]
+clap = { version = "4.6.10", features = ["derive"] }
+editpe = { version = "0.2.4", features = ["images"] }
+fastrand = "2.5.0"
+fs-err = "3.3.2"
+image = { version = "*", features = ["png"] }
+rootcause = "0.13.0"
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = true
+strip = true
+panic = "abort"
+
+# Enable a small amount of optimization in debug mode
+[profile.dev]
+opt-level = 1
+
+# Enable high optimizations for dependencies, but not for our code:
+[profile.dev.package."*"]
+opt-level = 3
+
+# The profile that 'dist' will build with
+[profile.dist]
+inherits = "release"
+lto = "thin"
