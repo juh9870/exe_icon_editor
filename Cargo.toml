@@ -3,6 +3,7 @@ name = "exe_icon_editor"
 version = "1.0.0"
 edition = "2024"
 repository = "https://github.com/juh9870/exe_icon_editor"
+license = "MIT"
 
 [dependencies]
 clap = { version = "4.6.10", features = ["derive"] }
